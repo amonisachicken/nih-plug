@@ -103,6 +103,17 @@ pub struct ParamSetter<'a> {
 }
 
 impl<P: Plugin> AsyncExecutor<P> {
+    /// rustomp-standalone patch: construct an executor outside the nih-plug wrappers.
+    pub fn new(
+        execute_background: Arc<dyn Fn(P::BackgroundTask) + Send + Sync>,
+        execute_gui: Arc<dyn Fn(P::BackgroundTask) + Send + Sync>,
+    ) -> Self {
+        Self {
+            execute_background,
+            execute_gui,
+        }
+    }
+
     /// Execute a task on a background thread using `[Plugin::task_executor]`. This allows you to
     /// defer expensive tasks for later without blocking either the process function or the GUI
     /// thread. As long as creating the `task` is realtime-safe, this operation is too.

@@ -154,7 +154,9 @@ pub struct Transport {
 
 impl Transport {
     /// Initialize the transport struct without any information.
-    pub(crate) fn new(sample_rate: f32) -> Self {
+    ///
+    /// rustomp-standalone patch: external hosts need to construct a transport.
+    pub fn new(sample_rate: f32) -> Self {
         Self {
             playing: false,
             recording: false,
